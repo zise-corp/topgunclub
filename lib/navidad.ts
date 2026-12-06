@@ -13,7 +13,6 @@ const BOLIVIA_OFFSET_MS = -4 * 60 * 60 * 1000;
 export const REGALOS_HREF = '/tienda?cat=productos-accesorios-regalos';
 
 export const CINTA_KEY = 'tgc_navidad_cinta_cerrada';
-export const NIEVE_KEY = 'tgc_navidad_nieve_off';
 
 function fechaBolivia(now: Date) {
   const d = new Date(now.getTime() + BOLIVIA_OFFSET_MS);

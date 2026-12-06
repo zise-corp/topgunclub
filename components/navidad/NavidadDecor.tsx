@@ -1,11 +1,13 @@
 'use client';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
-import { CINTA_KEY, NIEVE_KEY, REGALOS_HREF, navidadActiva, temporada } from '@/lib/navidad';
+import LucesScroll from './LucesScroll';
+import { CINTA_KEY, REGALOS_HREF, navidadActiva, temporada } from '@/lib/navidad';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Decoración navideña del sitio público: cinta superior (con enlace a Regalos),
-// nieve ligera y su botón para apagarla. El gorro del logo y los acentos de
+// nieve ligera (siempre encendida en temporada) y luces en la barra de
+// scroll. El gorro del logo y los acentos de
 // color son puro CSS colgado de la clase `navidad` de <html> (ver el bloque
 // NAVIDAD en globals.css). Fuera de temporada no pinta nada.
 //
@@ -39,17 +41,13 @@ function useNieveEncendida() {
 export default function NavidadDecor() {
   const [activa, setActiva] = useState(false);
   const [cinta, setCinta] = useState(false);
-  const nieve = useNieveEncendida();
-  const [nievePosible, setNievePosible] = useState(false);
 
   useEffect(() => {
     if (!navidadActiva()) return;
     const root = document.documentElement;
     let cintaVisible = true;
-    let nieveOn = true;
     try {
       cintaVisible = localStorage.getItem(CINTA_KEY) !== temporada();
-      nieveOn = localStorage.getItem(NIEVE_KEY) !== '1';
     } catch { /* modo privado: se muestra todo */ }
 
     // Sin nieve para quien pidió menos movimiento o en equipos muy modestos.
@@ -60,8 +58,7 @@ export default function NavidadDecor() {
     root.classList.toggle('navidad-cinta', cintaVisible);
     setActiva(true);
     setCinta(cintaVisible);
-    setNievePosible(!reduce && !debil);
-    setNieveEncendida(!reduce && !debil && nieveOn);
+    setNieveEncendida(!reduce && !debil);
 
     // Luces de la barra de scroll: Chrome no anima los pseudo-elementos
     // ::-webkit-scrollbar con CSS, así que el parpadeo se hace alternando una
@@ -86,11 +83,6 @@ export default function NavidadDecor() {
     try { localStorage.setItem(CINTA_KEY, temporada()); } catch { /* sin persistencia */ }
   };
 
-  const alternarNieve = () => {
-    try { localStorage.setItem(NIEVE_KEY, nieve ? '1' : '0'); } catch { /* sin persistencia */ }
-    setNieveEncendida(!nieve);
-  };
-
   return (
     <>
       {cinta && (
@@ -107,20 +99,8 @@ export default function NavidadDecor() {
         </div>
       )}
 
-      {nievePosible && (
-        <>
-          <Nieve />
-          <button
-            type="button"
-            className={'xmas-nieve-toggle' + (nieve ? '' : ' off')}
-            onClick={alternarNieve}
-            aria-label={nieve ? 'Desactivar nieve' : 'Activar nieve'}
-            title={nieve ? 'Desactivar nieve' : 'Activar nieve'}
-          >
-            ❄
-          </button>
-        </>
-      )}
+      <Nieve />
+      <LucesScroll />
     </>
   );
 }

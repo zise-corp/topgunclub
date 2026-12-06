@@ -10,7 +10,7 @@ sigue en el proyecto. Hay que quitarlo para volver a la normalidad.
 ## Qué QUITAR
 
 1. **Borrar** la carpeta `components/navidad/` completa
-   (`NavidadDecor.tsx`, `LucesColgantes.tsx`).
+   (`NavidadDecor.tsx`, `LucesColgantes.tsx`, `LucesScroll.tsx`).
 2. **Borrar** `lib/navidad.ts`.
 3. **`app/layout.tsx`**:
    - quitar `import { NAVIDAD_SCRIPT } from '@/lib/navidad';`
@@ -23,7 +23,8 @@ sigue en el proyecto. Hay que quitarlo para volver a la normalidad.
 6. **`app/globals.css`**: borrar el bloque que empieza en el comentario
    `NAVIDAD — decoración temporal` (cerca del final) **hasta el final del
    archivo**. Incluye cinta, nieve, gorro del logo, `.xmas-luces` y las luces
-   de la barra de scroll (`html.navidad::-webkit-scrollbar…`, `--xl-*`).
+   de la barra de scroll (`html.navidad::-webkit-scrollbar…`, `--xl-*`) y la
+   tira de luces para celular (`.xmas-scroll-luces`).
 
 ## Qué CONSERVAR (cambio permanente)
 
