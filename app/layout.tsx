@@ -32,8 +32,13 @@ const jsonLd = {
   url: 'https://topgunclub.com.bo',
   telephone: '+59169500967',
   // ✅ CUADRADO 512x512 para Google (logo en resultados de búsqueda)
-  image: 'https://res.cloudinary.com/dj5yikcc4/image/upload/c_fill,w_512,h_512/v1781744683/Logo_cdzhn9.png',
-  logo: 'https://res.cloudinary.com/dj5yikcc4/image/upload/c_fill,w_512,h_512/v1781744683/Logo_cdzhn9.png',
+  image: 'https://topgunclub.com.bo/web-app-manifest-512x512.png',
+  logo: {
+    '@type': 'ImageObject',
+    url: 'https://topgunclub.com.bo/web-app-manifest-512x512.png',
+    width: 512,
+    height: 512,
+  },
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'Av. Francisco Bedregal entre Lope de Vega y Mostajo, Zona Temporal',
@@ -93,6 +98,7 @@ export const metadata: Metadata = {
   category: 'sports',
   creator: 'ZISE',
   publisher: 'Top Gun Club SRL',
+  manifest: '/site.webmanifest',
   robots: {
     index: true,
     follow: true,
@@ -104,17 +110,14 @@ export const metadata: Metadata = {
       'max-video-preview': -1,
     },
   },
-  // ✅ CORREGIDO: FAVICONS LOCALES (como ZISE)
-  // Juego de íconos generado desde el logo (escudo central sobre el fondo
-  // oscuro de la marca). El logo completo es 2.3:1 y, encajado en un cuadrado,
-  // quedaba ilegible a 16-32px; el escudo se reconoce bien a ese tamaño.
-  // favicon.ico lleva entradas BMP 16/32/48 por compatibilidad máxima.
+  // Iconos cuadrados con fondo oscuro opaco y emblema central de la marca.
+  // Las URLs se mantienen estables para que Google pueda volver a procesarlas.
+  // Google recomienda un favicon de 48x48 o mayor para resultados de búsqueda.
   icons: {
     icon: [
-      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/favicon.ico', sizes: '48x48', type: 'image/x-icon' },
       { url: '/favicon-96x96.png', sizes: '96x96', type: 'image/png' },
       { url: '/favicon-192x192.png', sizes: '192x192', type: 'image/png' },
-      { url: '/favicon-512x512.png', sizes: '512x512', type: 'image/png' },
     ],
     apple: [{ url: '/apple-touch-icon.png', sizes: '180x180' }],
   },

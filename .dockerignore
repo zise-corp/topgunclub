@@ -2,10 +2,10 @@ node_modules
 .next
 .git
 .gitignore
+.claude
 *.md
 .env
 .env.*
-!.env.local
 Dockerfile
 docker-compose.yml
 .dockerignore
