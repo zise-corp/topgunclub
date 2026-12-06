@@ -4,6 +4,7 @@ import './globals.css';
 import { SiteHeader, SiteFooter } from '@/components/SiteChrome';
 import TacticalCursor from '@/components/TacticalCursor';
 import { CartProvider } from '@/components/store/CartContext';
+import { NAVIDAD_SCRIPT } from '@/lib/navidad';
 
 const barlow = Barlow({
   variable: '--font-barlow',
@@ -146,8 +147,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className={`${barlow.variable} ${barlowCondensed.variable}`}>
+    // suppressHydrationWarning: el script de Navidad agrega clases a <html>
+    // antes de hidratar (solo afecta a los atributos de esta etiqueta).
+    <html lang="es" className={`${barlow.variable} ${barlowCondensed.variable}`} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: NAVIDAD_SCRIPT }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

@@ -3,6 +3,7 @@ import { usePathname } from 'next/navigation';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import FloatingActions from './FloatingActions';
+import NavidadDecor from './navidad/NavidadDecor';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Cabecera/pie públicos del sitio. En /admin no se muestran: el panel es una
@@ -17,7 +18,13 @@ function useIsAdmin() {
 
 export function SiteHeader() {
   const isAdmin = useIsAdmin();
-  return isAdmin ? null : <Navbar />;
+  if (isAdmin) return null;
+  return (
+    <>
+      <NavidadDecor />
+      <Navbar />
+    </>
+  );
 }
 
 export function SiteFooter() {

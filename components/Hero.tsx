@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { waLink } from '@/lib/site';
 import Icon from './Icon';
+import { Nieve, useNavidad } from './navidad/NavidadDecor';
 
 const BG_IMAGES = [
   'https://res.cloudinary.com/dj5yikcc4/image/upload/v1782255265/Instalaciones_hceftx.png',
@@ -18,6 +19,7 @@ const INTERVAL = 5000;
 export default function Hero() {
   const [current, setCurrent] = useState(0);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const navidad = useNavidad();
 
   useEffect(() => {
     timerRef.current = setInterval(() => {
@@ -46,6 +48,7 @@ export default function Hero() {
       <div className="hero__overlay" />
       <div className="hero__fade-bottom" />
       <div className="hero__vig" />
+      {navidad && <Nieve enPortada />}
 
       <div className="container hero__content">
         <span className="pill">
