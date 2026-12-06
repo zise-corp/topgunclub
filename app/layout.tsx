@@ -3,6 +3,7 @@ import { Barlow, Barlow_Condensed } from 'next/font/google';
 import './globals.css';
 import { SiteHeader, SiteFooter } from '@/components/SiteChrome';
 import TacticalCursor from '@/components/TacticalCursor';
+import ScrollbarMovil from '@/components/ScrollbarMovil';
 import { CartProvider } from '@/components/store/CartContext';
 import { NAVIDAD_SCRIPT } from '@/lib/navidad';
 
@@ -164,6 +165,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <SiteFooter />
         </CartProvider>
         <TacticalCursor />
+        <ScrollbarMovil />
       </body>
     </html>
   );

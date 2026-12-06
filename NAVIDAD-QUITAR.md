@@ -24,7 +24,7 @@ sigue en el proyecto. Hay que quitarlo para volver a la normalidad.
    `NAVIDAD — decoración temporal` (cerca del final) **hasta el final del
    archivo**. Incluye cinta, nieve, gorro del logo, `.xmas-luces` y las luces
    de la barra de scroll (`html.navidad::-webkit-scrollbar…`, `--xl-*`) y la
-   tira de luces para celular (`.xmas-scroll-luces`).
+   guirnalda de luces bajo el menú en celular (`.xmas-scroll-luces`).
 
 ## Qué CONSERVAR (cambio permanente)
 
@@ -33,6 +33,10 @@ sigue en el proyecto. Hay que quitarlo para volver a la normalidad.
   - `::-webkit-scrollbar-thumb` con `background: var(--green)`
   - `::-webkit-scrollbar-thumb:hover` con `background: var(--green-bright)`
   - el `@supports not selector(::-webkit-scrollbar)` con `scrollbar-color` para Firefox.
+  - la barra verde de celular: `components/ScrollbarMovil.tsx`, su
+    `<ScrollbarMovil />` en `app/layout.tsx` y los estilos `.scroll-movil`
+    (con el ocultado de la barra nativa) en esa misma sección `/* Scrollbar */`.
+    No depende de nada navideño: queda igual, pegada al borde derecho.
 - Las mejoras de documentación en `CLAUDE.md` (comandos, rutas, delivery, deployment).
 
 ## Cómo verificar
